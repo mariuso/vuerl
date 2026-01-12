@@ -9,5 +9,6 @@ export default defineConfig({
   shims: true,
   sourcemap: true,
   clean: true,
-  tsconfig: './tsconfig.json'
+  tsconfig: './tsconfig.json',
+  external: ['vue', 'vue-router']
 })

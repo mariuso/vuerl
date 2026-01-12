@@ -1,4 +1,5 @@
 import type { Ref } from 'vue'
+import type { RouteLocationNormalizedLoaded, Router } from 'vue-router'
 
 export type QueryValue = string | string[] | null
 export type SerializedQueryValue = string | string[] | null
@@ -78,6 +79,18 @@ export interface QueryStateOptions {
    * @default false
    */
   scroll?: boolean
+
+  /**
+   * Provide a custom router instance instead of using useRouter() injection
+   * Useful when injection fails due to bundler issues (e.g., Vite pre-bundling)
+   */
+  router?: Router
+
+  /**
+   * Provide a custom route instance instead of using useRoute() injection
+   * Useful when injection fails due to bundler issues (e.g., Vite pre-bundling)
+   */
+  route?: RouteLocationNormalizedLoaded
 }
 
 export type ParserWithDefault<T> = Parser<T> & { default: T }

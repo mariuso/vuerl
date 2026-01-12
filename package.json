@@ -1,6 +1,6 @@
 {
   "name": "vuerl",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Type-safe URL query state management for Vue 3",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -52,12 +52,13 @@
   ],
   "author": "Marius Oseth",
   "license": "MIT",
+  "sideEffects": false,
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mariusoseth/vuerl.git"
+    "url": "git+https://github.com/mariuso/vuerl.git"
   },
-  "homepage": "https://github.com/mariusoseth/vuerl#readme",
+  "homepage": "https://github.com/mariuso/vuerl#readme",
   "bugs": {
-    "url": "https://github.com/mariusoseth/vuerl/issues"
+    "url": "https://github.com/mariuso/vuerl/issues"
   }
 }

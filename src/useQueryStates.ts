@@ -36,12 +36,27 @@ import { buildQueryString, cloneValue, normalizeQueryValue } from './internal/ut
  * setFilters(null)
  * ```
  */
+const INJECTION_FAILURE_WARNING =
+  '[vuerl] useRouter() or useRoute() returned undefined. This usually happens when vue-router ' +
+  'is bundled separately from your app (e.g., Vite pre-bundling). To fix this, either:\n\n' +
+  '  1. Add to your vite.config.ts:\n' +
+  '     optimizeDeps: { exclude: ["vuerl"] }\n\n' +
+  '  2. Or pass router/route directly:\n' +
+  '     useQueryStates(parsers, { router, route })'
+
 export function useQueryStates<TParsers extends Record<string, Parser<any>>>(
   parsers: TParsers,
   options: QueryStateOptions = {}
 ): [state: UnwrapRef<StateRecord<TParsers>>, setState: (values: StateRecordUpdate<TParsers> | null) => void] {
-  const route = useRoute()
-  const router = useRouter()
+  const injectedRoute = useRoute()
+  const injectedRouter = useRouter()
+
+  const route = options.route ?? injectedRoute
+  const router = options.router ?? injectedRouter
+
+  if (!route || !router) {
+    console.warn(INJECTION_FAILURE_WARNING)
+  }
 
   const keys = Object.keys(parsers) as Array<keyof TParsers>
 
